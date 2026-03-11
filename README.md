@@ -1,1 +1,1 @@
-# EFA-NYAGAHANGA-TSS
+"EFA Nyagahanga TSS (Technical Secondary School) School Management System is a comprehensive digital solution designed to streamline and automate the administrative, academic, and financial operations of the school. Built with modern web technologies and efficient data structures, this system replaces traditional paper-based record-keeping with a robust, scalable, and user-friendly platform."
