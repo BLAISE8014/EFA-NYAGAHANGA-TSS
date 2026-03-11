@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Document</title>
+</head>
+<body>
+    <form class="max-w-md mx-auto">
+  <label for="search" class="sr-only">Search</label>
+  <div class="relative">
+    <!-- Search icon on the left -->
+    <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+      <svg class="w-5 h-5 text-gray-500" fill="currentColor" viewBox="0 0 20 20">
+        <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" />
+      </svg>
+    </div>
+
+    <!-- Search input -->
+    <input
+      type="search"
+      id="search"
+      class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg text-sm text-gray-900 focus:ring-blue-500 focus:border-blue-500"
+      placeholder="Search..."
+      required
+    />
+
+    <!-- Optional submit button -->
+    <button type="submit" class="absolute right-1 top-1 px-3 py-1 text-sm text-white bg-blue-600 rounded hover:bg-blue-700">
+      Search
+    </button>
+  </div>
+</form>
+
+</body>
+</html>

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://kit.fontawesome.com/8aa715698e.js" crossorigin="anonymous"></script>
+    <title>Contact Us - EFA Nyagahanga TSS</title>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Loader styles */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease;
+            z-index: 10000;
+        }
+
+        .loader.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .spinner {
+            border: 8px solid #f3f3f3;
+            border-top: 8px solid #3498db;
+            border-radius: 50%;
+            width: 70px;
+            height: 70px;
+            animation: spin 1s linear infinite;
+            margin-bottom: 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loader p {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #3498db;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: blue;
+            padding: 15px 0;
+            z-index: 1000;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: orangered;
+        }
+
+        .btn {
+            background-color: transparent;
+            color: white;
+            border: 2px solid #007bff;
+            padding: 12px 25px;
+            border-radius: 13px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background-color: white;
+            color: #002147;
+        }
+
+        .contact-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 100px 20px 50px;
+            min-height: calc(100vh - 200px);
+        }
+
+        .contact-box {
+            background: #fff;
+            width: 100%;
+            max-width: 600px;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+            text-align: center;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .contact-box h1 {
+            color: #2ecc71;
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+        }
+
+        .social-icons {
+            margin-bottom: 30px;
+        }
+
+        .social-icons a {
+            margin: 0 10px;
+            color: #333;
+            font-size: 24px;
+            transition: color 0.3s, transform 0.3s;
+            display: inline-block;
+        }
+
+        .social-icons a:hover {
+            color: #007bff;
+            transform: translateY(-3px);
+        }
+
+        .contact-box label {
+            font-weight: bold;
+            color: #007bff;
+            margin-top: 15px;
+            display: block;
+            text-align: left;
+        }
+
+        .contact-box input,
+        .contact-box textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 25px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .contact-box input:focus,
+        .contact-box textarea:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 5px #007bff;
+        }
+
+        .contact-box textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .contact-box button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            background: #007bff;
+            border: none;
+            border-radius: 25px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .contact-box button:hover {
+            background: #0056b3;
+            transform: scale(1.02);
+        }
+
+        /* Responsive Design */
+        @media screen and (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+                padding: 10px;
+            }
+
+            .btn {
+                margin-left: 0;
+                width: 80%;
+                max-width: 300px;
+            }
+
+            .contact-container {
+                padding-top: 120px;
+            }
+
+            .contact-box {
+                padding: 30px 20px;
+            }
+
+            .contact-box h1 {
+                font-size: 2rem;
+            }
+
+            .social-icons a {
+                font-size: 20px;
+                margin: 0 8px;
+            }
+
+            .contact-box input,
+            .contact-box textarea {
+                padding: 10px;
+                font-size: 14px;
+            }
+
+            .contact-box button {
+                padding: 12px;
+                font-size: 14px;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .contact-box {
+                padding: 20px 15px;
+            }
+
+            .contact-box h1 {
+                font-size: 1.8rem;
+            }
+
+            .social-icons {
+                margin-bottom: 20px;
+            }
+
+            .social-icons a {
+                font-size: 18px;
+                margin: 0 5px;
+            }
+
+            .contact-box label {
+                font-size: 14px;
+            }
+
+            .contact-box button {
+                padding: 10px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="spinner"></div>
+        <p>Loading EFA Nyagahanga TSS...</p>
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="index.html" onclick="showLoader(event)">HOME</a></li>
+            <li><a href="about.html" onclick="showLoader(event)">ABOUT US</a></li>
+            <li><a href="service.html" onclick="showLoader(event)">OUR SERVICE</a></li>
+            <li><a href="contact.html" onclick="showLoader(event)">CONTACT US</a></li>
+            <button class="btn" onclick="showLoaderAndRedirect('indox.html')">PARENTS PORTAL</button>
+        </ul>
+    </nav>
+
+    <div class="contact-container">
+        <div class="contact-box">
+            <h1>Contact Us</h1>
+
+            <div class="social-icons">
+                <a href="https://www.facebook.com/100070414627705/posts/1601025100173876/" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="https://x.com/EfaNyagahanga/status/1640306987811446787" target="_blank"><i class="fa-brands fa-twitter"></i></a>
+                <a href="https://www.instagram.com/p/DOt4baogAJi/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.linkedin.com/in/dusabimana-innocent-570793b7?originalSubdomain=rw" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="https://www.youtube.com/" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+
+            <form id="contactForm" onsubmit="return sendMail(event)" action="http://formsubmit.co/blaisehirwanshuti@gmail.com" method="POST">
+                <label>Name</label>
+                <input type="text" id="name" name="name" required>
+
+                <label>Email</label>
+                <input type="email" id="email" name="email" required>
+
+                <label>Message</label>
+                <textarea id="message" name="message" rows="4" required></textarea>
+
+                <button type="submit"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Show loader when page starts loading
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('loader').classList.add('show');
+            
+            setTimeout(function() {
+                document.getElementById('loader').classList.remove('show');
+            }, 800);
+        });
+
+        function showLoader(event) {
+            event.preventDefault();
+            const href = event.currentTarget.getAttribute('href');
+            document.getElementById('loader').classList.add('show');
+            
+            setTimeout(function() {
+                window.location.href = href;
+            }, 500);
+        }
+
+        function showLoaderAndRedirect(url) {
+            document.getElementById('loader').classList.add('show');
+            
+            setTimeout(function() {
+                window.location.href = url;
+            }, 500);
+        }
+
+        window.addEventListener('pageshow', function(event) {
+            if (event.persisted) {
+                document.getElementById('loader').classList.remove('show');
+            }
+        });
+
+        function sendMail(event) {
+            event.preventDefault();
+            alert("Message sent successfully! (Demo)");
+            document.getElementById('contactForm').reset();
+            return false;
+        }
+    </script>
+</body>
+</html>

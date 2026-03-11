@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://kit.fontawesome.com/8aa715698e.js"></script>
+    <title>EFA Nyagahanga TSS Prepared by TheBlaise</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Loader -->
+<div class="loader" id="loader">
+    <div class="spinner"></div>
+    <p>Loading EFA Nyagahanga TSS...</p>
+</div>
+
+<div class="navbar">
+    <nav>
+        <ul>
+            <li><a href="index.html" onclick="showLoader(event)">HOME</a></li>
+            <li><a href="about.html" onclick="showLoader(event)">ABOUT US</a></li>
+            <li><a href="service.html" onclick="showLoader(event)">OUR SERVICE</a></li>
+            <li><a href="contact.html" onclick="showLoader(event)">CONTACT US</a></li>
+            <button id="btn" onclick="showLoaderAndRedirect('indox.html')">PARENTS PORTAL</button>
+        </ul>
+    </nav>
+</div>
+
+<div>   
+    <header>
+        <p class="paragraph">Better Solution For<br>Students</p>
+        <p class="put">
+            Welcome to EFA Nyagahanga Technical Secondary <br>School
+            We are dedicated to providing quality <br>technical and vocational education to empower <br>students with practical skills for the future.
+            <img src="otherer2.jpg" alt="School Image" class="header-img">
+        </p>
+        <button class="button" onclick="showLoaderAndRedirect('login.html')">
+            <i class="fa-solid fa-arrow-right-to-bracket" style="margin-left: -1rem; color: black;"></i>
+            Login to EFA Nyagahanga TSS
+        </button>
+    </header>
+    
+    <a href="https://wa.me/250794009740?text=Hello%20I%20want%20to%20know%20more%20about%20your%20services" 
+       class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp whatsapp-icon"></i>
+    </a>
+</div>
+
+<hr style="margin-top:7.5rem;"><br>
+
+<label style="font-size: 2rem; font-weight: bold; text-align: center; display: block; color: orangered;">OUR STUDENTS</label>
+
+<div class="student-section">
+    <div class="student">
+        <p class="student-title">O'LEVEL STUDENTS</p>
+        <img src="Tanzania has ditched school ranking.jpg" alt="O'level">
+    </div>
+    <div class="student">
+        <p class="student-title">NURSERY STUDENTS</p>
+        <img src="Back To School 2025 _ Pictures of Kids.jpg" alt="Nursery">
+    </div>
+    <div class="student">
+        <p class="student-title">PRIMARY STUDENTS</p>
+        <img src="dcdcc518-e3dd-480b-813e-e7f086f3de04.jpg" alt="Primary students">
+    </div>
+</div>
+
+<div class="logo-bg"></div>
+
+<div class="map-container">
+    <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63626.97847108688!2d30.521!3d-1.550!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x19dcbecacbe6db87%3A0x5c2c6cf87b50f60e!2sGatsibo%20District!5e0!3m2!1sen!2srw!4v1696178824321"
+        allowfullscreen="" loading="lazy" class="map-frame">
+    </iframe>
+</div>
+
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-about">
+            <h3>EFA Nyagahanga TSS</h3>
+            <p>
+                EFA Nyagahanga Technical Secondary School provides practical education
+                that empowers students with knowledge and skills for a brighter future.
+            </p>
+        </div>
+
+        <div class="footer-links">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="index.html" onclick="showLoader(event)">Home</a></li>
+                <li><a href="about.html" onclick="showLoader(event)">About Us</a></li>
+                <li><a href="service.html" onclick="showLoader(event)">Our service</a></li>
+                <li><a href="contact.html" onclick="showLoader(event)">Contact</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-contact">
+            <h4>Contact Us</h4>
+            <p><i class="fa-solid fa-location-dot"></i> Nyagahanga, Gatsibo District</p>
+            <p><i class="fa-solid fa-phone"></i> +250 788 123 456</p>
+            <p><i class="fa-solid fa-envelope"></i> info@efanyagahanga.rw</p>
+        </div>
+
+        <div class="footer-newsletter">
+            <h4>Subscribe</h4>
+            <p>Get updates and news from our school.</p>
+            <form onsubmit="event.preventDefault(); alert('Subscribed! (Demo)');">
+                <input type="email" placeholder="Enter your email" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2025 EFA Nyagahanga TSS | All Rights Reserved | 
+            <a href="#">Privacy Policy</a> | <a href="#">Terms of Use</a>
+        </p>
+    </div>
+</footer>
+
+<script>
+    // Show loader immediately
+    document.getElementById('loader').classList.add('show');
+
+    // Hide loader after page is fully loaded
+    window.addEventListener('load', function() {
+        setTimeout(function() {
+            document.getElementById('loader').classList.remove('show');
+        }, 800);
+    });
+
+    // Function to show loader when clicking on links
+    function showLoader(event) {
+        event.preventDefault();
+        const href = event.currentTarget.getAttribute('href');
+        document.getElementById('loader').classList.add('show');
+        
+        setTimeout(function() {
+            window.location.href = href;
+        }, 500);
+    }
+
+    // Function for button click
+    function showLoaderAndRedirect(url) {
+        document.getElementById('loader').classList.add('show');
+        
+        setTimeout(function() {
+            window.location.href = url;
+        }, 500);
+    }
+
+    // Handle back/forward browser buttons
+    window.addEventListener('pageshow', function(event) {
+        if (event.persisted) {
+            document.getElementById('loader').classList.remove('show');
+        }
+    });
+</script>
+
+</body>
+</html>

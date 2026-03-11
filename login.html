@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://kit.fontawesome.com/8aa715698e.js"></script>
+    <title>Login Page - EFA Nyagahanga TSS</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="spinner"></div>
+        <p>Loading EFA Nyagahanga TSS...</p>
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="index.html" onclick="showLoader(event)">HOME</a></li>
+            <li><a href="about.html" onclick="showLoader(event)">ABOUT US</a></li>
+            <li><a href="service.html" onclick="showLoader(event)">OUR SERVICE</a></li>
+            <li><a href="contact.html" onclick="showLoader(event)">CONTACT US</a></li>
+            <button class="btn" onclick="showLoaderAndRedirect('indox.html')">PARENTS PORTAL</button>
+        </ul>
+    </nav>
+    
+    <div class="container">
+        <div class="left-section">
+            <img src="screen.png" alt="Login Illustration">
+        </div>
+       
+        <div class="right-section">
+            <div class="login-box">
+                <h1>LOGIN</h1>
+                <hr>
+                <form onsubmit="return handleLogin(event)">
+                    <br>
+                    <label>Email/Username</label><br>
+                    <input type="text" placeholder="Enter your Username" required><br><br>
+                    <label>Password</label>
+                    <input type="password" placeholder="Enter your Password" required>
+                    <button type="submit">
+                        <i class="fa-solid fa-arrow-right-to-bracket"></i>&nbsp;SIGN IN
+                    </button>
+                    <a href="#" class="forgot"><i class="fa-solid fa-lock-keyhole"></i> Forgot Password?</a>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('loader').classList.add('show');
+            
+            setTimeout(function() {
+                document.getElementById('loader').classList.remove('show');
+            }, 800);
+        });
+
+        function showLoader(event) {
+            event.preventDefault();
+            const href = event.currentTarget.getAttribute('href');
+            document.getElementById('loader').classList.add('show');
+            
+            setTimeout(function() {
+                window.location.href = href;
+            }, 500);
+        }
+
+        function showLoaderAndRedirect(url) {
+            document.getElementById('loader').classList.add('show');
+            
+            setTimeout(function() {
+                window.location.href = url;
+            }, 500);
+        }
+
+        window.addEventListener('pageshow', function(event) {
+            if (event.persisted) {
+                document.getElementById('loader').classList.remove('show');
+            }
+        });
+
+        function handleLogin(event) {
+            event.preventDefault();
+            alert("Login functionality will be implemented here!");
+            return false;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Responsive Template</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: bisque;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      width: 100%;
+      background: #222;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+    }
+
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      height: 300px;
+      background: url('your-image.jpg') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-shadow: 0 0 5px black;
+      font-size: 32px;
+      font-weight: bold;
+    }
+
+    /* GALLERY */
+    .gallery {
+      margin: 30px auto;
+      padding: 10px;
+      width: 90%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 8px;
+    }
+
+    /* FOOTER */
+    footer {
+      margin-top: 40px;
+      background: #222;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    /* MEDIA QUERIES */
+    @media (max-width: 900px) {
+      .gallery {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .navbar ul {
+        display: flex;
+      }
+
+      .hero {
+        font-size: 24px;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="navbar">
+    <h2>My Website</h2>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Gallery</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </div>
+
+  <div class="hero">
+    Welcome to My Responsive Site
+  </div>
+
+  <div class="gallery">
+    <img src="studentelectonic.png" alt="Image 1">
+    <img src="studentprimary1.jpg" alt="Image 2">
+    <img src="studentstudy sod.png" alt="Image 3">
+    <img src="studentstudy sod1.png" alt="Image 4">
+    <img src="studentstudyland survey.png" alt="Image 5">
+    <img src="studentstudyplumbing.jpg" alt="Image 6">
+  </div>
+
+  <footer>
+    © 2025 My Website — All Rights Reserved
+  </footer>
+
+</body>
+</html>
